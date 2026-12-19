@@ -1,0 +1,21 @@
+[package]
+name = "pyo3-weights-guard"
+version = "0.1.0"
+edition = "2021"
+description = "Rust+PyO3 offline binary header, bounds, and VRAM-budget auditor for Safetensors and GGUF model files"
+license = "MIT"
+repository = "https://github.com/dddd56656/pyo3-weights-guard"
+
+[lib]
+name = "_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.24.2", optional = true }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[features]
+default = []
+python = ["dep:pyo3"]
+extension-module = ["python", "pyo3/extension-module"]

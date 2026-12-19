@@ -1,0 +1,26 @@
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "pyo3-weights-guard"
+version = "0.1.0"
+description = "Rust+PyO3 offline binary header, bounds, and VRAM-budget auditor for Safetensors and GGUF model files"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+urls = { Repository = "https://github.com/dddd56656/pyo3-weights-guard" }
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+]
+
+[project.scripts]
+pyo3-weights-guard = "pyo3_weights_guard.cli:main"
+
+[tool.maturin]
+python-source = "python"
+module-name = "pyo3_weights_guard._native"
+features = ["extension-module"]
